@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14SkillLog</title>
+<meta name="description" content="FF14 の戦闘ジョブのアクションと特性、PvP の最大 HP を、二つのパッチで左右に並べて見比べるページ。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>14SkillLog</h1>
+    <button type="button" class="btn" id="btn-theme">テーマ</button>
+  </header>
+
+  <section class="win" aria-label="表示の設定">
+    <div class="win-title">表示の設定</div>
+    <div class="controls">
+      <div class="field field-jobs"><span>ジョブ</span><div class="jobs" id="jobs" role="group" aria-label="ジョブ"></div></div>
+      <div class="field"><span>種類</span>
+        <div class="seg" role="group" aria-label="種類">
+          <button type="button" id="mode-pvp" aria-pressed="true">PvP</button>
+          <button type="button" id="mode-pve" aria-pressed="false">PvE</button>
+        </div>
+      </div>
+      <div class="field"><label class="field"><span>古いパッチ（左）</span><select id="sel-left"></select></label><a class="btn note" id="note-left" target="_blank" rel="noopener">パッチノート</a></div>
+      <span class="arrow" aria-hidden="true">▶</span>
+      <div class="field"><label class="field"><span>新しいパッチ（右）</span><select id="sel-right"></select></label><a class="btn note" id="note-right" target="_blank" rel="noopener">パッチノート</a></div>
+      <button type="button" class="btn" id="btn-only" aria-pressed="false">変更のないスキルを隠す</button>
+    </div>
+  </section>
+
+  <div class="legends">
+  <p class="legend">
+    <span>凡例：</span>
+    <span class="old">変更前</span>
+    <span class="chg">変更後</span>
+    <span class="buff">強化</span>
+    <span class="nerf">弱体化</span>
+  </p>
+  <p class="legend">「総威力」と「総回復」は、着弾威力/回復量にdot/hotの総量を足した数値です。</p>
+  <p class="legend">ファンサイトキットに含まれていないスキルのアイコンは省略しています。</p>
+  </div>
+
+  <div id="back-wrap" hidden><button type="button" class="btn" id="btn-back">◀ スキルの一覧に戻る</button></div>
+
+  <section class="win" id="history-win" hidden>
+    <div class="win-title">このスキルが変わったパッチ</div>
+    <div class="history" id="chips"></div>
+  </section>
+
+  <section class="win">
+    <div class="win-title" id="table-title"></div>
+    <div id="table" aria-live="polite"></div>
+  </section>
+
+  <footer>© SQUARE ENIX</footer>
+</div>
+
+<script src="core.js"></script>
+<script src="data/index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
